@@ -1,0 +1,23 @@
+<group name="local,">
+
+  <rule id="100100" level="10">
+    <if_sid>86601</if_sid>
+    <description>Port scan detected (Suricata) - possible recon stage</description>
+    <mitre>
+      <id>T1595</id>
+    </mitre>
+    <group>recon_attack_chain,</group>
+  </rule>
+
+  <rule id="100101" level="12" frequency="2" timeframe="300">
+    <if_matched_sid>100100</if_matched_sid>
+    <if_sid>5712</if_sid>
+    <description>Recon followed by SSH brute force from the same source IP within 5 minutes</description>
+    <mitre>
+      <id>T1595</id>
+      <id>T1110</id>
+    </mitre>
+    <group>recon_attack_chain,</group>
+  </rule>
+
+</group>
