@@ -7,13 +7,13 @@ correlated into a single higher-severity alert using a custom Wazuh rule.
 ## Architecture
 
 ```
-┌─────────────────┐       ┌─────────────────┐       ┌─────────────────┐
-│  Wazuh Server        │       │  Ubuntu Victim       │       │  Kali Linux          │
-│  192.168.56.10       │◄────┤  192.168.56.20       │◄────┤  192.168.56.30       │
-│  SIEM + Manager      │       │  Apache, SSH,        │       │  Attacker            │
-│  Dashboard           │       │  Suricata IDS,       │       │  Nmap, Hydra,        │
-│                      │       │  Wazuh Agent         │       │  Nikto               │
-└─────────────────┘       └─────────────────┘       └─────────────────┘
+┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐
+│  Wazuh Server    │     │  Ubuntu Victim   │     │  Kali Linux      │
+│  192.168.56.10   │◄────┤  192.168.56.20   │◄────┤  192.168.56.30   │
+│  SIEM + Manager  │     │  Apache, SSH,    │     │  Attacker        │
+│  Dashboard       │     │  Suricata IDS,   │     │  Nmap, Hydra,    │
+│                  │     │  Wazuh Agent     │     │  Nikto           │
+└─────────────────┘     └─────────────────┘     └─────────────────┘
         Isolated host-only lab network (VMware VMnet2, 192.168.56.0/24)
 ```
 
